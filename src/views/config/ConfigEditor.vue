@@ -347,9 +347,9 @@ onMounted(loadEdit)
         <el-table-column label="显示列"  align="center" header-align="center">
           <template #default="{ row }"><el-switch v-model="row.show" size="small" /></template>
         </el-table-column>
-        <el-table-column label="可筛选"  align="center" header-align="center">
+        <!-- <el-table-column label="可筛选"  align="center" header-align="center">
           <template #default="{ row }"><el-switch v-model="row.filterable" size="small" /></template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column label="筛选类型"  align="center" header-align="center">
           <template #default="{ row }">
             <el-select v-model="row.filterType" size="small" placeholder="请选择" clearable style="width: 100%">
