@@ -116,7 +116,7 @@ onMounted(loadUsers)
     <!-- 操作区 -->
     <el-card shadow="hover" class="toolbar-card">
       <div class="toolbar">
-        <el-button type="primary" :icon="User">新增用户</el-button>
+        <el-button type="primary" :icon="User" data-guide="add-user">新增用户</el-button>
         <el-button>批量分配</el-button>
       </div>
     </el-card>
@@ -160,7 +160,7 @@ onMounted(loadUsers)
             <span v-if="!row.roles || row.roles.length === 0" style="color: #999">未分配</span>
           </template>
           <template v-else-if="col.slot === 'operation'" #default="{ row }">
-            <el-button link type="primary" size="small" @click="openAssign(row)">分配角色</el-button>
+            <el-button link type="primary" size="small" @click="openAssign(row)" data-guide="assign-role">分配角色</el-button>
           </template>
         </el-table-column>
       </el-table>

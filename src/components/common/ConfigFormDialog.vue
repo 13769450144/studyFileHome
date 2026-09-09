@@ -5,7 +5,7 @@
 //   2. 编辑时带入原始数据，并对 disabledOnEdit 的字段置灰（如 ISBN）。
 import { computed, ref, watch } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
-import type { FormFieldConfig, RowData } from '../common/types'
+import type { FormFieldConfig, RowData } from './types'
 
 const props = defineProps<{
   /** 表单字段配置 */

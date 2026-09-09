@@ -10,7 +10,7 @@
 // 这些类型都可以到「配置管理」页面去可视化修改 —— 例如把 分类 的筛选类型从
 // select 改成 text，商品管理页的筛选框就会从下拉变成文本框 + 模糊查询。
 import { Delete, Edit, Plus, RefreshRight, Search, View, EditPen, Coin } from '@element-plus/icons-vue'
-import type { OptionItem, PageConfig, RowData } from './types'
+import type { OptionItem, PageConfig, RowData } from '../../../components/common/types'
 
 // ===== 候选项（下拉筛选、tag 渲染、表单共用）=====
 /** 商品分类 */

@@ -10,8 +10,8 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { goodsPageConfig, goodsConfigOverrideKey } from './common/goodsConfig'
-import { mergeConfig } from './common/mergeConfig'
-import { clearConfigOverride, loadConfigOverride, saveConfigOverride } from './common/storage'
+import { mergeConfig } from '../../components/common/mergeConfig'
+import { clearConfigOverride, loadConfigOverride, saveConfigOverride } from '../../components/common/storage'
 import type {
   ColumnConfig,
   ColumnType,
@@ -19,7 +19,7 @@ import type {
   FormFieldConfig,
   FormFieldType,
   OptionItem,
-} from './common/types'
+} from '../../components/common/types'
 
 // 可编辑的字段副本（深拷贝，避免污染默认配置对象）
 const editColumns = ref<ColumnConfig[]>([])

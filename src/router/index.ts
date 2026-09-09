@@ -49,6 +49,13 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/config/ConfigEditor.vue'),
     meta: { title: '配置管理', keepAlive: true, cacheName: 'ConfigEditor' },
   },
+  {
+    // 指引管理：为指定路由页面配置分步操作指引，进入页面时自动/手动播放
+    path: '/guide-manage',
+    name: 'guideManage',
+    component: () => import('../views/guide/GuideManage.vue'),
+    meta: { title: '指引管理', keepAlive: true, cacheName: 'GuideManage' },
+  },
   // 兜底：任何未匹配的路由都展示 404 页面
   {
     path: '/:pathMatch(.*)*',

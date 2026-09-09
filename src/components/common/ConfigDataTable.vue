@@ -4,8 +4,8 @@
 // 2. 行内操作按钮：每个按钮的显隐由自身 show 控制，点击后把 action 原样抛给父组件处理；
 // 3. 分页：由 pagination.show 控制，页码 / 每页条数通过 v-model 与父组件双向绑定。
 import { computed } from 'vue'
-import { cellText, tagType } from '../common/render'
-import type { ActionConfig, ColumnConfig, PaginationConfig, RowData } from '../common/types'
+import { cellText, tagType } from './render'
+import type { ActionConfig, ColumnConfig, PaginationConfig, RowData } from './types'
 
 const props = defineProps<{
   /** 表格标题 */

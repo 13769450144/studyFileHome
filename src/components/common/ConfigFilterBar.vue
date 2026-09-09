@@ -8,8 +8,8 @@
 //      新增按钮固定排在所有筛选条件之后。
 import { computed, ref } from 'vue'
 import { Search, RefreshRight, Plus } from '@element-plus/icons-vue'
-import { resolveFilterType } from '../common/useConfigTable'
-import type { ActionConfig, ColumnConfig, FilterValue } from '../common/types'
+import { resolveFilterType } from './useConfigTable'
+import type { ActionConfig, ColumnConfig, FilterValue } from './types'
 
 const props = defineProps<{
   /** 参与筛选的列（父组件已按 show / filterable 过滤好） */

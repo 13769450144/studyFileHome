@@ -3,7 +3,7 @@
 // 对应需求里的「修改」按钮：不打开完整表单，只针对某一个字段做快速改动，
 // 改哪个字段、用什么控件，全部来自按钮配置里的 quickEdit。
 import { computed, ref, watch } from 'vue'
-import type { QuickEditConfig, RowData } from '../common/types'
+import type { QuickEditConfig, RowData } from './types'
 
 const props = defineProps<{
   /** 快捷修改配置（来自按钮的 quickEdit） */

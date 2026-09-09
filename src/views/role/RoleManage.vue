@@ -119,7 +119,7 @@ onMounted(loadRoles)
     <!-- 操作区 -->
     <el-card shadow="hover" class="toolbar-card">
       <div class="toolbar">
-        <el-button type="primary" :icon="Plus" @click="openAdd">新增角色</el-button>
+        <el-button type="primary" :icon="Plus" @click="openAdd" data-guide="add-role">新增角色</el-button>
       </div>
     </el-card>
 

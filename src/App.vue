@@ -15,14 +15,29 @@ import {
   Fold,
   Expand,
   Tickets,
+  QuestionFilled,
 } from "@element-plus/icons-vue";
 import { useRbacStore } from "@/stores/rbac";
 import { useTabsStore, type TabItem } from "@/stores/tabs";
+// 全局指引播放器：挂布局根，与具体页面解耦，负责自动/手动播放操作指引
+import GuidePlayer from "@/components/common/GuidePlayer.vue";
+// 启动即确保指引种子数据存在（否则未打开过「指引管理」时直接访问绑定路由不会自动播放）
+import { ensureGuideSeed } from "@/components/guide/common/guideStorage";
 
 const rbac = useRbacStore();
 const tabsStore = useTabsStore();
 const router = useRouter();
 const route = useRoute();
+
+// 启动期同步写入指引种子（在子组件 onMounted 之前），保证自动播放随时可用
+ensureGuideSeed();
+
+// 全局指引播放器实例引用：用于顶部「查看指引」按钮触发当前页指引
+const guidePlayerRef = ref<InstanceType<typeof GuidePlayer> | null>(null);
+// 顶部「查看指引」按钮：播放当前路由绑定的指引（忽略已读状态）
+function playCurrentGuide(): void {
+  guidePlayerRef.value?.playCurrent();
+}
 
 // 左侧菜单折叠状态：true=收起（仅显示图标），false=展开
 const collapsed = ref(false);
@@ -31,12 +46,13 @@ function toggleMenu() {
 }
 
 // 菜单 hover 时预热对应页面组件（预加载）：提前 import，切换时无需等待网络分包
-function prefetch(page: "user" | "role" | "goods" | "configManage") {
+function prefetch(page: "user" | "role" | "goods" | "configManage" | "guideManage") {
   const loaders = {
     user: () => import("./views/user/UserList.vue"),
     role: () => import("./views/role/RoleManage.vue"),
     goods: () => import("./views/config/GoodsManage.vue"),
     configManage: () => import("./views/config/ConfigEditor.vue"),
+    guideManage: () => import("./views/guide/GuideManage.vue"),
   } as const;
   loaders[page]().catch(() => {});
 }
@@ -50,6 +66,7 @@ function tabIcon(path: string) {
   if (path === "/role") return Setting;
   if (path === "/config") return Tickets;
   if (path === "/config-manage") return Setting;
+  if (path === "/guide-manage") return QuestionFilled;
   if (path === "/") return HomeFilled;
   return Document;
 }
@@ -168,6 +185,10 @@ function runCtx(action: "current" | "others" | "left" | "right" | "all") {
           <el-icon><Setting /></el-icon>
           <span>配置管理</span>
         </el-menu-item>
+        <el-menu-item index="/guide-manage" @mouseenter="prefetch('guideManage')">
+          <el-icon><QuestionFilled /></el-icon>
+          <span>指引管理</span>
+        </el-menu-item>
       </el-menu>
     </aside>
 
@@ -189,6 +210,14 @@ function runCtx(action: "current" | "others" | "left" | "right" | "all") {
           </el-tooltip>
         </div>
         <div class="header-right">
+          <el-tooltip content="查看当前页操作指引" placement="bottom">
+            <el-button
+              circle
+              size="small"
+              :icon="QuestionFilled"
+              @click="playCurrentGuide"
+            />
+          </el-tooltip>
           <el-tooltip content="刷新当前页" placement="bottom">
             <el-button
               circle
@@ -234,6 +263,9 @@ function runCtx(action: "current" | "others" | "left" | "right" | "all") {
       </main>
     </div>
   </div>
+
+  <!-- 全局指引播放器：挂在布局根，与具体页面解耦，自动/手动播放操作指引（移到 grid 外，避免成为网格第三列） -->
+  <GuidePlayer ref="guidePlayerRef" />
 
   <!-- 右键菜单（遮罩用于点击别处关闭菜单） -->
   <div

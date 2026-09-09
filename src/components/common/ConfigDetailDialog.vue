@@ -2,8 +2,8 @@
 // ===== 组件：查看详情弹窗 =====
 // 表格里为了简洁会隐藏一些列（show: false），查看详情时把配置里声明过的字段全部展示出来，
 // 便于确认「隐藏列的数据其实一直都在」。
-import { cellText, tagType } from '../common/render'
-import type { ColumnConfig, RowData } from '../common/types'
+import { cellText, tagType } from './render'
+import type { ColumnConfig, RowData } from './types'
 
 defineProps<{
   /** 配置中声明的全部列（含隐藏列） */

@@ -8,16 +8,16 @@
 // 这里在挂载与每次从缓存激活时，都会重新合并「默认配置 + 字段配置覆盖」，使改动即时生效。
 import { computed, onActivated, onMounted, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import ConfigFilterBar from './components/ConfigFilterBar.vue'
-import ConfigDataTable from './components/ConfigDataTable.vue'
-import ConfigFormDialog from './components/ConfigFormDialog.vue'
-import ConfigQuickEditDialog from './components/ConfigQuickEditDialog.vue'
-import ConfigDetailDialog from './components/ConfigDetailDialog.vue'
-import { useConfigTable } from './common/useConfigTable'
-import { mergeConfig } from './common/mergeConfig'
-import { loadConfigOverride } from './common/storage'
+import ConfigFilterBar from '../../components/common/ConfigFilterBar.vue'
+import ConfigDataTable from '../../components/common/ConfigDataTable.vue'
+import ConfigFormDialog from '../../components/common/ConfigFormDialog.vue'
+import ConfigQuickEditDialog from '../../components/common/ConfigQuickEditDialog.vue'
+import ConfigDetailDialog from '../../components/common/ConfigDetailDialog.vue'
+import { useConfigTable } from '../../components/common/useConfigTable'
+import { mergeConfig } from '../../components/common/mergeConfig'
+import { loadConfigOverride } from '../../components/common/storage'
 import { goodsPageConfig, goodsConfigOverrideKey } from './common/goodsConfig'
-import type { ActionConfig, PageConfig, QuickEditConfig, RowData } from './common/types'
+import type { ActionConfig, PageConfig, QuickEditConfig, RowData } from '../../components/common/types'
 
 // ===== 这里换一份配置，就变成另一个业务页面 =====
 // 优先合并「配置管理」页面保存的覆盖，使类型调整能动态生效
